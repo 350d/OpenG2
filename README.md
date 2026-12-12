@@ -160,6 +160,20 @@ Two things are written into `host/`:
 - `logs/`, every byte sent and received, the network name included. Keep it,
   and do not post it.
 
+### Which firmware
+
+Run the probe on whatever the Integra has now: that changes nothing, and it
+already tells us whether the Wi-Fi service is there. **The report that
+counts most is from an early firmware.** On the Goggles 2 the root step works
+on its early firmware V01.05 only; what blocks it on the later ones is not
+known. The Integra's firmware is numbered the same way, but the Integra
+started later than the Goggles 2, so which of its versions matches V01.05
+cannot be said yet. If you are willing to change the firmware on your own
+goggles, take them to the **oldest version DJI Assistant 2 offers** and run
+the probe there. That downgrade is DJI Assistant 2's own, built-in one, as
+for any other firmware. Give the version with the report either way; the
+form asks for it.
+
 ### Send the result
 
 Either way helps, and both are public, so every owner can see which firmware
