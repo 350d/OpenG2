@@ -1,0 +1,6 @@
+# Transcripts of the root step. They hold the unit's Wi-Fi network name.
+logs/
+
+# Python
+__pycache__/
+*.pyc

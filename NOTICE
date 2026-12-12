@@ -1,0 +1,39 @@
+OpenG2: notices and attribution
+
+This project is independent research. It is not affiliated with or endorsed by
+DJI, GxVRX or OpenDJI. "DJI", "Goggles 2" and "OcuSync" are trademarks of
+their owner.
+
+Code taken from other projects
+------------------------------
+
+These files are taken unchanged from OpenDJI,
+https://github.com/LAP87/OpenDJI, commit c140dbf, Copyright (c) 2026 LAP87,
+MIT License:
+
+  host/duml/__init__.py, frame.py, payload.py, client.py
+  host/duml/tests/test_frame.py, test_client.py   (upstream: tools/duml/tests)
+
+The licence text is in LICENSE-OpenDJI.txt.
+
+Facts learned from other projects
+---------------------------------
+
+  GxVRX                https://github.com/Twotoz/GxVRX                      no licence file
+
+host/enable_adb.py follows the root procedure GxVRX's app/device/goggles.js
+performs for firmware V01.05 (the three network names, their order and the
+pauses). It was written from scratch in Python for this project and shares no
+code with it. GxVRX's own licence status is unstated; ask its author before
+reusing anything from that repository.
+
+Everything else in this repository was established on the project's own
+goggles and is written up in the README and in SECURITY.md.
+
+Not in this repository
+----------------------
+
+No DJI firmware, no DJI binaries, no keys, no logs and no transcripts. The
+driver library host/transport.py calls is loaded from the copy the user's own
+DJI Assistant installation put on their machine; none is redistributed.
+Android platform-tools is not bundled either.
