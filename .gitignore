@@ -1,5 +1,9 @@
-# Transcripts of the root step. They hold the unit's Wi-Fi network name.
+# Transcripts of the root step and of the probe. They hold the unit's Wi-Fi
+# network name and every reply the goggles gave.
 logs/
+
+# A probe report of your own run, not yet renamed for integra-reports/.
+host/probe-report-*.txt
 
 # Python
 __pycache__/

@@ -10,19 +10,24 @@ with root, DJI's factory tooling is one command away.
 |---|---|---|
 | `host/transport.py` | nothing; it only finds and opens the DUML pipe | DJI's driver |
 | `host/enable_adb.py` | **writes**: the Wi-Fi network name three times, the third of which restores it, and through it one new file, `/data/enable_uvc` | `--send --yes` |
+| `host/probe.py` | **reads only**: the version query, to every module address from `10/1` and from `10/0`, and one read of the Wi-Fi network name | `--send --yes` |
 | `host/run_tests.py` | nothing; no test touches USB | |
 
 `enable_adb.py` is the procedure GxVRX publishes for firmware V01.05, nothing
 more: it refuses any other firmware, puts the network name back, and reads it
-back to check.
+back to check. `probe.py` is for the Goggles Integra and sends no write of any
+kind. If its run is cut off, it stops, says so, and keeps what it found.
 
 ## Rules
 
 1. **Own goggles only.** Nothing here is for equipment you do not own.
-2. **Dry run by default.** `enable_adb.py` does nothing unless it is given
-   both `--send` and `--yes`. Without them it prints what it would do.
-3. **Stop on surprise.** If the goggles leave USB, change product id, or stop
-   answering after they answered, the tool stops and says so.
+2. **Dry run by default.** `enable_adb.py` and `probe.py` do nothing unless
+   given both `--send` and `--yes`. Without them they print what they would
+   do.
+3. **Stop on surprise.** If the goggles leave USB or change product id, the
+   tools stop and say so. `enable_adb.py` also stops if the goggles stop
+   answering after they answered. `probe.py` records a silent address as
+   `no reply` and goes on.
 4. **Everything is logged.** Every byte in both directions goes to `logs/`.
 
 ## Before and after the root
@@ -59,7 +64,9 @@ unconfined, with SELinux enforcing. Refused even as root: `/proc/modules`,
 
 The tools send three DUML commands and no others: a version query (`00/01`),
 a read of the Wi-Fi network name (`07/07`) and a write of it (`07/08`). The
-last is used only inside `enable_adb.py`.
+version query goes to the main processor in `enable_adb.py` and to every
+module address, from both PC addresses, in `probe.py`. The write is used only
+inside `enable_adb.py`.
 
 `host/duml/` can send any command. Do not send any other by hand. Named in
 DJI's own command table and to stay out of every script:
@@ -134,7 +141,12 @@ between firmware versions.
 
 - the Wi-Fi network name, which ends in part of the unit's serial;
 - the frames of the root step, with that name in them;
+- the frames of the probe, with every reply the goggles gave;
 - paths from the goggles.
+
+The probe's report, `host/probe-report-*.txt`, is written to be posted. It
+holds no network name, and every long run of letters and digits in a reply is
+cut to its ends. Read it once before you post it, all the same.
 
 The kernel log and any copy of a partition carry more: serials, calibration
 data, and the unit's device certificate with its private key. Keep such copies

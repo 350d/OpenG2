@@ -11,7 +11,9 @@ people can work on the goggles, analog SDR work included.
 
 **At the moment it does one thing: root.** Analog is in the works and is not
 part of this repository yet. What is here is the root procedure, the host code
-it needs, and what to know before you use it.
+it needs, and what to know before you use it. Next to it sits a read-only probe
+for the Goggles Integra, which is not rooted yet; see
+[Integra support](#integra-support).
 
 > Only on goggles you own. The Goggles 2 has no public recovery path, and root
 > puts DJI's factory tooling one command away. Read [SECURITY.md](SECURITY.md)
@@ -24,6 +26,7 @@ it needs, and what to know before you use it.
 | Root on firmware V01.05 | **Works.** `host/enable_adb.py`, the procedure [GxVRX](https://github.com/Twotoz/GxVRX) publishes |
 | Root on firmware V01.14, the current one | **Works.** Root on V01.05, then DJI's official update with the marker file in place. Done end to end once, on 2026-12-09, on one unit; the V01.05 step itself ran three times |
 | Root kept through a firmware update | **Works**, for V01.05 to V01.14. A newer firmware has not been tried |
+| Root on the Goggles Integra | **Not yet.** A read-only probe is here and reports from Integra owners are wanted: [Integra support](#integra-support) |
 | Analog SDR | **In progress.** Nothing to use yet |
 
 ## Root on firmware V01.14
@@ -116,6 +119,70 @@ procedure above from V01.05.
 - This modifies your own hardware. It is not supported by DJI and may affect
   your warranty.
 
+## Integra support
+
+**There is no root for the Goggles Integra yet.** Nothing here changes
+anything on an Integra. What is asked of Integra owners is one read-only run.
+
+The Integra connects to a PC the same way the Goggles 2 does (`2ca3:0020`,
+the same control pipe), so the way in carries over. The Goggles 2's root step
+goes through the goggles' Wi-Fi service, and the Integra is reported to have
+no Wi-Fi. Whether that service runs on an Integra anyway decides if the step
+can work there, and only a real unit can tell.
+
+### Run the probe
+
+`host/probe.py` asks a Goggles Integra, or a Goggles 2 in stock mode, what it
+is and which of its services answer over USB. It sends reads and nothing
+else: the version query that DJI Assistant 2 sends when it connects, to the
+main processor and then to every module address from each of the two PC
+addresses, and one read of the Wi-Fi network name. It writes nothing, changes
+nothing, and takes about three and a half minutes.
+
+You need what the root needs: Windows 10 or 11, Python 3.12, and DJI
+Assistant 2 (Consumer Drones Series) installed once, because the probe talks
+through its driver. **Close DJI Assistant 2 before the run.** The goggles
+must be on, in their normal state, and connected with a USB cable that
+carries data.
+
+```sh
+git clone https://github.com/unRealityWorks/OpenG2.git     # or: Code, then Download ZIP
+cd OpenG2
+python host/probe.py                  # dry run: prints the plan
+python host/probe.py --send --yes
+```
+
+Two things are written into `host/`:
+
+- `probe-report-<date>.txt`, the report. **This is the file to send.** It
+  holds the firmware and which addresses answered, with long digit runs cut.
+  No network name, no serial.
+- `logs/`, every byte sent and received, the network name included. Keep it,
+  and do not post it.
+
+### Send the result
+
+Either way helps, and both are public, so every owner can see which firmware
+versions have been looked at:
+
+- **Open an issue**: [new report, pre-filled](https://github.com/unRealityWorks/OpenG2/issues/new?title=Integra%20probe%20report&body=%2A%2AModel%3A%2A%2A%20Goggles%20Integra%0A%2A%2AFirmware%20version%2A%2A%20%28Settings%2C%20About%29%3A%0A%0A%2A%2AReport%2A%2A%20%28the%20whole%20of%20%60host%2Fprobe-report-%3Cdate%3E.txt%60%29%3A%0A%0A%60%60%60%0A%28paste%20it%20here%29%0A%60%60%60%0A%0A%2A%2AAnything%20unusual%20during%20the%20run%3A%2A%2A%0A%0ADo%20not%20attach%20the%20%60logs%2F%60%20folder.%20It%20holds%20every%20byte%20the%20goggles%20answered%2C%20the%20network%20name%20included.%0A).
+  Paste the report in.
+- **Or open a pull request** that adds the report under `integra-reports/`.
+  The note in that folder says how to name it.
+
+A Goggles 2 in stock mode can be probed the same way. Those reports are
+welcome as the reference.
+
+### What a report tells
+
+- **The Wi-Fi service answers** (listed as `27/0`). The Goggles 2's step has
+  something to attach to on the Integra, and the next step is worked out
+  with that owner. Nothing in this repository does that step on an Integra
+  yet.
+- **Nothing answers at `27/0`.** The step has nothing to attach to. The
+  services that answer only the second PC address (`10/0`) are then the
+  places to look next.
+
 ## How it works
 
 On firmware V01.05, the Wi-Fi service (`/system/bin/dji_network`) passes the
@@ -154,10 +221,13 @@ honours the file at its first boot.
 ```
 host/
   enable_adb.py   the V01.05 root step; dry run by default
+  probe.py        read-only questions for a Goggles Integra, or a Goggles 2 in stock mode; dry run by default
   transport.py    opens the DUML pipe (USB interface 4 of 2ca3:0020); sends nothing
   run_tests.py    the test suite; nothing in it touches USB
   duml/           DUML v1 codec and client, from OpenDJI (MIT)
   tests/          the tests of this project
+integra-reports/
+  probe reports sent by pull request
 ```
 
 ## Requirements
@@ -175,7 +245,8 @@ python host/run_tests.py
 ```
 
 Nothing in the tests touches USB. They pin the codec to frames captured from
-a Goggles 2 and run `enable_adb.py` against a stand-in for the goggles.
+a Goggles 2 and run `enable_adb.py` and `probe.py` against a stand-in for the
+goggles.
 
 ## Safety
 
@@ -185,12 +256,14 @@ Read [SECURITY.md](SECURITY.md). In short:
 - `enable_adb.py` is the only tool here that writes: the Wi-Fi name three
   times, the third of which restores it, and one new file in `/data`. Without
   `--send --yes` it only prints what it would do.
+- `probe.py` sends reads only, and it too needs `--send --yes` for that.
+  Without them it only prints what it would do.
 - While diagnostic mode is on, the official updater cannot see the goggles.
 - The unit ships with DJI's factory scripts. Several of them write one-time
   storage or erase the unit. Do not run any of them. `SECURITY.md` lists them.
 - Do not copy the goggles' memory in bulk. Past the kernel's mapped memory it
   panics the unit.
-- The tool's transcript holds the unit's Wi-Fi network name. Keep `logs/` out
+- The tools' transcripts hold the unit's Wi-Fi network name. Keep `logs/` out
   of anything you publish.
 
 ## What this repository does not contain
