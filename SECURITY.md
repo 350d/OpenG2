@@ -84,14 +84,13 @@ V01.14 ship all of this in `/system/bin`. Do not run any of it, and do not
 | On the goggles | Why |
 |---|---|
 | `burn_otp_pigeon_0.sh`, `e3t_rpmb_inject.sh`, `amt_test_cmd efuse` | Write one-time storage. Unrecoverable |
-| `get_upload_pigeon_0.sh`, `brload`, and `fastboot` toward the radio chip | Reset the radio chip and change what it runs or how it is keyed |
 | `test_pigeon_reset.sh`, anything that writes `/sys/class/gpio/gpio0` | Resets the radio chip |
 | `unrd` with `-s`, `-d`, `-b` or `-l`; `boot_control` | Rewrite the bootloader's storage and the slot state |
 | `dji_upgrade`, `dji_update_engine`, `start_upgrade_test.sh`, `execute_upgrade_test.sh`, `keyrepo_upgrade.sh` | Firmware paths |
 | `unrd`, and any message to the security service: "secure debug", activation, `sec_comm` | DJI's authorised debug mode. It is verified against a debug certificate and uses one-time state. A failed attempt may consume it |
 | `create_partition.sh`, `clr_factory_dat_zv900.sh`, `clear_log.sh`, `test_emmc.sh`, `mmc_stress_test.sh` | Repartition, factory reset, erase |
 | `aging_test.sh`, `amt_data_trans.sh`, and every other `test_*.sh` | Factory test cases; several of them are destructive |
-| `kexec`, `dji_dsp_load` | Replace the running kernel; load code into a DSP |
+| `kexec` | Replace the running kernel |
 | `setenforce`, `mount -o rw`, any write under `/dev/block`, `/sys`, `/proc/sys`, `/system`, `/vendor`, `/cali`, `/factory_data` | Changes the unit's state |
 | creating `/data/dji/cfg/clean_log_en`, or `/data/dji/amt/state` containing `aging_test`, `aging_test_local`, `link` or `aging_test_full_cam` | The boot script then runs the factory data clear, or the aging test, at the next start |
 | `/dev/mem`, `/dev/fmem` and any other raw memory access | See "Raw memory" |
