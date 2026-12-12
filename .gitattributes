@@ -1,3 +1,7 @@
 # Text files are stored with LF and checked out with LF on every system: the
 # analysis scripts run under WSL and must not arrive with CRLF.
 * text=auto eol=lf
+
+# Images are binary; never apply text/EOL conversion.
+*.jpg binary
+*.png binary

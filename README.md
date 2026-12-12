@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.jpg" alt="Open G2 - An Open-Source Framework & Tooling Suite for G2" width="100%">
+</p>
+
 # OpenG2
 
 **Root for the DJI Goggles 2 (`ZV900`).**
