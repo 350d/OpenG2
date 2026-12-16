@@ -9,6 +9,26 @@ display plane (plane 5, 1920×1080 RGBA8888) and mixes SFX to PCM. Input: goggle
 touchpad/buttons **plus any USB/Bluetooth keyboard, mouse, or gamepad** — with
 **mouse-look** and optional **headtracker aiming**.
 
+## ⚠️ Running alongside other mods — clean up before analog
+Run Doom and the analog/HaloOS mods in **separate sessions**, and clear Doom
+off the device before you (re)install or use analog. Two reasons:
+
+- **One mod at a time.** Doom stops the DJI compositor while it runs. A
+  hard-killed session (or the wear sensor blacking the panel) can leave
+  `dji_media_server` / `dji_glasses` / `dji_arhome` stopped, so the normal UI
+  and analog won't come up until you reboot.
+- **Remove Doom before (re)installing HaloOS.** The HaloOS web installer treats
+  a rooted / already-populated device as "already installed" and skips laying a
+  clean base — so leftover homebrew files can turn a reinstall into a conflicted
+  one (a known cause of analog acting up). Clearing Doom first keeps that install
+  clean.
+
+Good news: Doom is **fully confined to `/data/local/tmp` + a few `/data` FIFOs**.
+It installs **no boot hooks and nothing in `/blackbox`**, so a reboot clears any
+runtime state and removing its files removes every trace — the full footprint is
+under **[Remove it](#remove-it)** below. (A one-command clean-up script is in
+on-device testing and will be added there once verified.)
+
 ## How it works (the display + audio trick)
 `doomg2` is glibc-static and can't link the device's bionic HAL libs, so two tiny
 **bionic helpers** bridge to the hardware (both built with the Android NDK), and the
@@ -98,6 +118,25 @@ Needs head-tracking active + the `glass imu` log readable. Tune `DOOM_HEADTRACK_
 - **Kill stale `test_disp`** between runs (`pkill -9 test_disp`) or a zombie holds the
   plane → `aquire plane -1 fail`.
 - Restarting `start_dji_system` re-enumerates USB, so adb briefly drops/reconnects.
+
+## Remove it
+Doom's **entire footprint** — clear this before you (re)install or use analog.
+Nothing outside this list is touched:
+- `/data/local/tmp/doomg2`, `doom1.wad`, `freedoom1.wad`
+- `/data/local/tmp/g2feed.so`, `g2play`
+- `/data/local/tmp/g2_doom_feed.sh`, `g2_doom_headtrack.sh`
+- `/data/local/tmp/.default.cfg`, `doomsav*.dsg` (config + savegames)
+- `/data/local/tmp/og2/` (test_disp config, seed frame, logs)
+- `/data/doom.pipe`, `/data/doom.audio`, `/data/doom.ht` (runtime FIFOs)
+
+To remove it now: delete those paths (e.g. `adb shell rm -rf /data/local/tmp/og2`
+and the files above), then reboot to restore the DJI UI. Doom writes nothing to
+`/blackbox` and installs no boot hooks, so that is a **complete uninstall**.
+
+A one-command clean-up script (`g2_doom_clean.sh`) that does all of this and
+restarts the DJI UI for you is **in on-device testing and will be added here once
+verified.** Note: it clears only Doom's own files — it is *not* a general leftover
+scrubber for a device that other mods or roots have touched.
 
 ## Licensing
 - `src/doomgeneric_g2.c`, `src/g2_sound_pcm.c`, `src/g2_sound_stub.c` and the
