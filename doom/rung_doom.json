@@ -1,0 +1,22 @@
+{
+  "case1": {
+    "name": "doom feeder (argb on GRAPH0, long hold)",
+    "status": "enable",
+    "run_mode": "sync_run",
+    "disp_log_check": 0,
+    "instance_group": [ { "id": 1, "name": "instance1" } ],
+    "action_group": {
+      "action1":  { "instance_id": 1, "type": "open", "parms": "0" },
+      "action2":  { "instance_id": 1, "type": "delay", "parms": "200000" },
+      "action3":  { "instance_id": 1, "type": "frame_config", "plane_id": 5, "parms": "6_1920_1080_hello_1920x1080_argb$1" },
+      "action4":  { "instance_id": 1, "type": "blending", "plane_id": 5, "parms": "en_dis_dis_1_255_0_0_dis_0" },
+      "action5":  { "instance_id": 1, "type": "port_enable", "parms": "7" },
+      "action6":  { "instance_id": 1, "type": "begin_pushframe" },
+      "action7":  { "type": "delay", "parms": "1800000000" },
+      "action8":  { "instance_id": 1, "type": "stop_pushframe" },
+      "action9":  { "instance_id": 1, "type": "port_disable", "parms": "7" },
+      "action10": { "instance_id": 1, "type": "duss_hal_display_release_plane", "parms": { "plane_id": 5 } },
+      "action11": { "instance_id": 1, "type": "close" }
+    }
+  }
+}
