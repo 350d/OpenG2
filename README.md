@@ -9,11 +9,12 @@
 This repository is here to put a root shell on the Goggles 2 so that more
 people can work on the goggles, analog SDR work included.
 
-**At the moment it does one thing: root.** Analog is in the works and is not
-part of this repository yet. What is here is the root procedure, the host code
-it needs, and what to know before you use it. Next to it sits a read-only probe
-for the Goggles Integra, which is not rooted yet; see
-[Integra support](#integra-support).
+**Its main job is root.** Analog SDR is in the works and is not part of this
+repository yet. What is here is the root procedure, the host code it needs, and
+what to know before you use it — plus a [`doom/`](doom/) example of homebrew you
+can run once you're in: the original **DOOM** on the goggle panel, with sound,
+entirely from userspace. Next to it sits a read-only probe for the Goggles
+Integra, which is not rooted yet; see [Integra support](#integra-support).
 
 > Only on goggles you own. The Goggles 2 has no public recovery path, and root
 > puts DJI's factory tooling one command away. Read [SECURITY.md](SECURITY.md)
@@ -28,6 +29,7 @@ for the Goggles Integra, which is not rooted yet; see
 | Root kept through a firmware update | **Works**, for V01.05 to V01.14. A newer firmware has not been tried |
 | Root on the Goggles Integra | **Not yet.** A read-only probe is here and reports from Integra owners are wanted: [Integra support](#integra-support) |
 | Analog SDR | **In progress.** Nothing to use yet |
+| DOOM on the panel | **Works.** A homebrew example of what root unlocks — GRAPH0 display + audio, ~30fps. See [`doom/`](doom/) |
 
 ## Root on firmware V01.14
 
