@@ -1,0 +1,17 @@
+# Built artifacts (reproducible via build scripts)
+doomg2
+g2play
+*.so
+*.o
+linktest
+
+# Game data (bring your own; shareware DOOM1.WAD is freely redistributable)
+*.wad
+*.zip
+*.bin
+
+# Device libraries pulled from /system/lib64 for linking — NEVER commit DJI binaries
+libduml_hal.so
+libtinyalsa.so
+test_disp
+*.asm

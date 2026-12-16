@@ -1,0 +1,13 @@
+diff --git a/doomgeneric/i_sound.c b/doomgeneric/i_sound.c
+index c80a9d1..5f54d84 100644
+--- a/doomgeneric/i_sound.c
++++ b/doomgeneric/i_sound.c
+@@ -18,7 +18,7 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ 
+-#if defined(FEATURE_SOUND) && !defined(__DJGPP__)
++#if 0  /* G2: no SDL_mixer; SFX via g2_sound_pcm.c, music off */
+ #include <SDL_mixer.h>
+ #endif
+ 
