@@ -9,7 +9,7 @@ display plane (plane 5, 1920×1080 RGBA8888) and mixes SFX to PCM. Input: goggle
 touchpad/buttons **plus any USB/Bluetooth keyboard, mouse, or gamepad** — with
 **mouse-look** and optional **headtracker aiming**.
 
-## ⚠️ Running alongside other mods — clean up before analog
+## ⚠️ Running alongside other mods — clean up before analog ⚠️
 Run Doom and the analog/HaloOS mods in **separate sessions**, and clear Doom
 off the device before you (re)install or use analog. Two reasons:
 
