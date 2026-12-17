@@ -17,5 +17,6 @@ firmware **V01.14** (`ro.dji.build.version` 10.00.81.84, built 2025-02-26).
 | | |
 |---|---|
 | SELinux permissive from the root shell | **Works.** One word of kernel memory; reverts on reboot. [docs/selinux-permissive.md](docs/selinux-permissive.md) |
+| Covert channel in the MSP DisplayPort attr byte | **Works, characterised.** 6 bits per OSD string, FC → O3 → goggles, ~260 B/s at 12 Hz. [docs/covert-displayport-attr.md](docs/covert-displayport-attr.md) |
 
 > Only on goggles you own. See [SECURITY.md](SECURITY.md).
