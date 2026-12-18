@@ -13,7 +13,7 @@ LOG="$OG2_DIR/boot.log"
 
 {
     echo "=== OpenG2 autostart $(date 2>/dev/null) up=$(cut -d' ' -f1 /proc/uptime 2>/dev/null) ==="
-    echo "uid=$(id -u 2>/dev/null) enforce=$(/sbin/busybox devmem 0x12c85b4 32 2>/dev/null)"
+    echo "uid=$(id -u 2>/dev/null) ctx=$(cat /proc/self/attr/current 2>/dev/null) enforce=$(/sbin/busybox devmem 0x12c85b4 32 2>/dev/null)"
 
     # --- USER SECTION --------------------------------------------------------
     # Example: inject the DisplayPort hook into the live dji_glasses process.

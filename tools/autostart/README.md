@@ -26,6 +26,35 @@ The payload and the re-arm helper live on `/data` (`/data/local/tmp/og2`), which
 survives reboots. Only the consumed trigger lives on `/cache`, so a `/cache`
 wipe just disarms autostart (fail-safe) — re-run `install.sh` to re-arm.
 
+Verified end-to-end on V01.14: the command runs as **root (uid 0)** in the
+`u:r:start_dji_system:s0` domain at ~5 s uptime; its first step flips SELinux to
+permissive, so the payload and re-arm run as unconfined root. The re-arm proves
+self-sustaining across repeated reboots.
+
+### NVM format (the subtle part)
+
+`libupgrade_common.so` stores the tag in `upgrade_info` as a pair of lines and
+the command as a raw block file:
+
+```
+# /cache/upgrade_test/upgrade_info
+upgrade_tag:client_saved_cmd_size
+value:0x7c                      <- byte length of the block, in HEX
+
+# /cache/upgrade_test/UP_INFO_BLK_UP_TEST_SAVED_CMD
+<raw command bytes>
+```
+
+The size **must be hex** (`0x..`): `upgrade_info_get_int_tag` parses it base-0,
+so a decimal value is read as the wrong size and `load_saved_cmd` ends up running
+`system("")` — nothing happens, yet the tag/block are still consumed, which looks
+exactly like a working trigger that does nothing. `rearm.sh` writes the hex form.
+
+`ut_arm.c` is an optional helper that arms via the library's own
+`upgrade_info_init` / `set_int_tag` / `save_block`, guaranteeing the format
+without hand-writing files. Pure-shell `rearm.sh` is enough for normal use;
+`ut_arm` is the reference / fallback. Build it with the NDK like the other tools.
+
 ## Use
 
 Goggles must be in root ADB (the `/data/enable_uvc` marker; see Option A in the

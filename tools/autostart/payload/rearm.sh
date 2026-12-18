@@ -25,15 +25,13 @@ mkdir -p "$UT" 2>/dev/null
 printf '%s' "$CMD" > "$UT/UP_INFO_BLK_UP_TEST_SAVED_CMD"
 N=$(wc -c < "$UT/UP_INFO_BLK_UP_TEST_SAVED_CMD" | tr -d ' ')
 
-# Tag store: preserve any other tags, (re)set only client_saved_cmd_size.
-TAGS="$UT/upgrade_info"
-TMP="$UT/.upgrade_info.og2.tmp"
-: > "$TMP"
-if [ -f "$TAGS" ]; then
-    grep -v '^client_saved_cmd_size:' "$TAGS" >> "$TMP" 2>/dev/null || true
-fi
-printf 'client_saved_cmd_size:%s\n' "$N" >> "$TMP"
-mv -f "$TMP" "$TAGS"
+# Tag store. libupgrade_common.so parses pairs of lines
+#   upgrade_tag:<name>
+#   value:<val>
+# and upgrade_info_get_int_tag reads the value with strtol base 0, so the size
+# MUST be written in hex (0x..). A decimal value parses as the wrong size and
+# load_saved_cmd runs system("") (this was the one subtle format trap).
+printf 'upgrade_tag:client_saved_cmd_size\nvalue:0x%x\n' "$N" > "$UT/upgrade_info"
 
 sync
-echo "og2 autostart armed: size=$N cmd=[$CMD]"
+echo "og2 autostart armed: size=$N (0x$(printf '%x' "$N")) cmd=[$CMD]"
